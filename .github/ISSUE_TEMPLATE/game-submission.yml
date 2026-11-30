@@ -36,16 +36,33 @@ body:
       description: Explain the objective, how to play, and supported devices. You can include a screenshot.
     validations:
       required: true
-  - type: textarea
-    id: registration
+  - type: input
+    id: slug
     attributes:
-      label: Registration details
-      description: Slug is the proposed URL name. Game type is GAME_KEY in the template's src/app-identity.ts. cfgSuffix is the hex rules configuration, or none. Player counts must match your rules.
-      value: |
-        Slug:
-        Game type:
-        Player counts (minimum..maximum):
-        cfgSuffix:
+      label: Slug
+      description: The proposed URL name.
+    validations:
+      required: true
+  - type: input
+    id: gametype
+    attributes:
+      label: Game type
+      description: GAME_KEY in the template's src/app-identity.ts.
+    validations:
+      required: true
+  - type: input
+    id: players
+    attributes:
+      label: Player counts
+      description: The minimum and maximum, which must match your rules.
+      placeholder: 2..4
+    validations:
+      required: true
+  - type: input
+    id: cfgsuffix
+    attributes:
+      label: cfgSuffix
+      description: The hex rules configuration, or none.
     validations:
       required: true
   - type: input
